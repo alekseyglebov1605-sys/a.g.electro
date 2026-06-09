@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.G ELECTRO - Services d'Électricité</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --accent-orange: #ff9100;
+            --accent-hover: #e58200;
+            --text-white: #ffffff;
+            --text-muted: #cccccc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Декоративные оранжевые полосы из углов флаера image.png */
+        body::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, transparent 30%, var(--accent-orange) 30%, var(--accent-orange) 50%, transparent 50%, transparent 60%, var(--accent-orange) 60%);
+            transform: rotate(0deg);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--accent-orange) 30%, transparent 30%, transparent 40%, var(--accent-orange) 40%, var(--accent-orange) 60%, transparent 60%);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            max-width: 480px;
+            width: 100%;
+            padding: 40px 24px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Логотип и стилизация текста как на image_2.png */
+        .logo-container {
+            margin-bottom: 25px;
+        }
+
+        .logo-main {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-main span.orange-letter {
+            color: var(--accent-orange);
+        }
+
+        /* Кастомный элемент микросхемы/электрики по мотивам image_2.png */
+        .circuit-design {
+            width: 120px;
+            height: 4px;
+            background: var(--accent-orange);
+            margin: 10px auto 30px auto;
+            position: relative;
+            border-radius: 2px;
+        }
+        .circuit-design::before, .circuit-design::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--text-white);
+            border: 2px solid var(--accent-orange);
+            border-radius: 50%;
+            top: -4px;
+        }
+        .circuit-design::before { left: -10px; }
+        .circuit-design::after { right: -10px; }
+
+        /* Овальные плашки SERVICES D'ÉLECTRICITÉ */
+        .badge-white {
+            display: inline-block;
+            background-color: var(--text-white);
+            color: var(--bg-dark);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+
+        .badge-orange {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: var(--bg-dark);
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        /* Список услуг */
+        .prestations-list {
+            text-align: left;
+            list-style: none;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .prestations-list li {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 25px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Точки списка заменены на аккуратные оранжевые маркеры-точки как на флаере */
+        .prestations-list li::before {
+            content: "•";
+            color: var(--text-white);
+            font-size: 1.4rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* Блок контактов */
+        .contact-section {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .contact-title {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: var(--bg-dark);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .info-line {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .info-line.chef {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        /* Интерактивные ссылки на телефон и почту */
+        a.contact-link {
+            color: var(--text-white);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        a.contact-link:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Иконка молнии внизу справа */
+        .lightning-bolt {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            fill: none;
+            stroke: var(--accent-orange);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 8px rgba(255, 145, 0, 0.6));
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        
+        <!-- Логотип компании -->
+        <div class="logo-container">
+            <div class="logo-main">A.G</div>
+            <div class="logo-main"><span class="orange-letter">E</span>LECTRO</div>
+            <div class="circuit-design"></div>
+        </div>
+
+        <!-- Подзаголовок -->
+        <div class="badge-white">Services d'Électricité</div>
+        
+        <!-- Раздел услуг -->
+        <div class="badge-orange">Mes Prestations</div>
+        
+        <ul class="prestations-list">
+            <li>Installation & Rénovation électrique</li>
+            <li>Mise aux normes (NF C 15-100)</li>
+            <li>Dépannage & Recherche de pannes</li>
+            <li>Tableaux électriques & Disjoncteurs</li>
+            <li>Pose de prises, interrupteurs & luminaires</li>
+            <li>Installation de bornes de recharge (IRVE)</li>
+        </ul>
+
+        <!-- Контакты -->
+        <div class="contact-section">
+            <div class="contact-title">Contact</div>
+            
+            <div class="info-line chef">Chef d'entreprise: Aleksei Glebov</div>
+            <div class="info-line">Tél: <a href="tel:0758241044" class="contact-link">0758241044</a></div>
+            <div class="info-line">Email: <a href="mailto:alekseyglebov1605@gmail.com" class="contact-link">alekseyglebov1605@gmail.com</a></div>
+            <div class="info-line">SIRET 103 995 486 00018</div>
+            <div class="info-line" style="margin-top: 10px; font-size: 0.85rem;">28A Rue du Stade 57720 Waldhouse</div>
+
+            <!-- Иконка стилизованной молнии из правого угла флаера -->
+            <svg class="lightning-bolt" viewBox="0 0 24 24">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+        </div>
+
+    </div>
+
+</body>
+</html>
